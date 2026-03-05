@@ -1,0 +1,1225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>VibeStack — Claude Code Mobile Dev Demo</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,700;0,9..144,900;1,9..144,400&family=JetBrains+Mono:wght@300;400;500;700&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --bg: #faf7f2;
+  --dark: #12100e;
+  --surface: #ffffff;
+  --border: #e8e2d9;
+  --border2: #d0c9be;
+  --text: #1a1714;
+  --muted: #8a8279;
+  --muted2: #b0a99e;
+  --accent: #e85d26;
+  --accent2: #2563eb;
+  --green: #16a34a;
+  --amber: #d97706;
+  --purple: #7c3aed;
+  --teal: #0891b2;
+  --code: #1e1b16;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  min-height: 100vh;
+}
+
+/* HEADER */
+header {
+  background: var(--dark);
+  padding: 0 40px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.logo {
+  font-family: 'Fraunces', serif;
+  font-size: 22px;
+  font-weight: 900;
+  color: #fff;
+  letter-spacing: -0.5px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.logo-sup {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  font-weight: 400;
+  color: var(--accent);
+  border: 1px solid var(--accent);
+  padding: 2px 6px;
+  border-radius: 3px;
+  letter-spacing: 1px;
+  align-self: flex-start;
+  margin-top: 4px;
+}
+.header-nav {
+  display: flex;
+  gap: 4px;
+}
+.hn {
+  padding: 6px 14px;
+  font-size: 11px;
+  font-weight: 500;
+  color: #666;
+  cursor: pointer;
+  border-radius: 6px;
+  transition: all 0.15s;
+  letter-spacing: 0.5px;
+}
+.hn:hover { color: #fff; }
+.hn.active {
+  background: rgba(232,93,38,0.15);
+  color: var(--accent);
+}
+.header-cta {
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 18px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  letter-spacing: 0.5px;
+  transition: opacity 0.15s;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.header-cta:hover { opacity: 0.85; }
+
+/* SECTIONS */
+.section { display: none; padding: 0; }
+.section.active { display: block; }
+
+/* ═══ HERO / HOME ═══ */
+.hero {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: calc(100vh - 60px);
+  overflow: hidden;
+}
+.hero-left {
+  padding: 64px 56px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  border-right: 1px solid var(--border);
+}
+.hero-eyebrow {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.eyebrow-line { width: 24px; height: 1px; background: var(--accent); }
+
+.hero-title {
+  font-family: 'Fraunces', serif;
+  font-size: 58px;
+  font-weight: 900;
+  line-height: 1.0;
+  letter-spacing: -2px;
+  margin-bottom: 24px;
+  color: var(--dark);
+}
+.hero-title em {
+  font-style: italic;
+  color: var(--accent);
+}
+.hero-body {
+  font-size: 14px;
+  line-height: 1.8;
+  color: var(--muted);
+  max-width: 420px;
+  margin-bottom: 40px;
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+.btn-primary {
+  background: var(--dark);
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  padding: 13px 26px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s;
+  letter-spacing: 0.5px;
+}
+.btn-primary:hover { background: var(--accent); }
+.btn-outline {
+  background: none;
+  color: var(--text);
+  border: 1.5px solid var(--border2);
+  border-radius: 10px;
+  padding: 13px 26px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.btn-outline:hover { border-color: var(--dark); }
+
+.hero-stats {
+  display: flex;
+  gap: 32px;
+  margin-top: 48px;
+  padding-top: 32px;
+  border-top: 1px solid var(--border);
+}
+.hero-stat-val {
+  font-family: 'Fraunces', serif;
+  font-size: 32px;
+  font-weight: 900;
+  color: var(--dark);
+  line-height: 1;
+  margin-bottom: 4px;
+}
+.hero-stat-label { font-size: 10px; color: var(--muted2); letter-spacing: 1px; text-transform: uppercase; }
+
+/* HERO RIGHT — PHONE MOCKUP */
+.hero-right {
+  background: var(--dark);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+.hero-right::before {
+  content: '';
+  position: absolute;
+  top: -100px; right: -100px;
+  width: 400px; height: 400px;
+  background: radial-gradient(circle, rgba(232,93,38,0.12) 0%, transparent 70%);
+  pointer-events: none;
+}
+.hero-right::after {
+  content: '';
+  position: absolute;
+  bottom: -80px; left: -80px;
+  width: 300px; height: 300px;
+  background: radial-gradient(circle, rgba(37,99,235,0.08) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.phone-frame {
+  width: 240px;
+  background: #1a1714;
+  border: 2px solid #2e2a24;
+  border-radius: 44px;
+  padding: 14px;
+  box-shadow: 0 40px 80px rgba(0,0,0,0.6);
+  position: relative;
+  z-index: 1;
+}
+.phone-notch {
+  width: 80px; height: 8px;
+  background: #0f0e0c;
+  border-radius: 4px;
+  margin: 0 auto 14px;
+}
+.phone-screen {
+  background: #0f0e0c;
+  border-radius: 32px;
+  overflow: hidden;
+  min-height: 440px;
+}
+.phone-screen-inner { padding: 20px 16px; }
+.phone-statusbar {
+  display: flex;
+  justify-content: space-between;
+  font-size: 9px;
+  color: #666;
+  margin-bottom: 20px;
+  font-family: 'JetBrains Mono', monospace;
+}
+.phone-app-name {
+  font-family: 'Fraunces', serif;
+  font-size: 20px;
+  font-weight: 900;
+  color: #fff;
+  margin-bottom: 4px;
+}
+.phone-app-sub { font-size: 9px; color: #666; margin-bottom: 20px; font-family: 'JetBrains Mono', monospace; }
+.phone-card {
+  background: #1a1714;
+  border: 1px solid #2e2a24;
+  border-radius: 14px;
+  padding: 14px;
+  margin-bottom: 10px;
+}
+.pc-label { font-size: 8px; color: #666; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px; }
+.pc-val { font-size: 11px; color: #e0d8cc; font-weight: 600; }
+.pc-sub { font-size: 8px; color: #555; margin-top: 2px; }
+.phone-btn {
+  width: 100%;
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: 12px;
+  padding: 12px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  font-weight: 700;
+  margin-top: 14px;
+  cursor: pointer;
+  letter-spacing: 0.5px;
+  transition: all 0.2s;
+}
+.phone-btn:hover { opacity: 0.85; }
+.phone-status-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 8px;
+  color: var(--green);
+  font-family: 'JetBrains Mono', monospace;
+  margin-top: 10px;
+  justify-content: center;
+}
+.status-blink {
+  width: 5px; height: 5px;
+  background: var(--green);
+  border-radius: 50%;
+  animation: blink 1.5s ease infinite;
+}
+@keyframes blink { 0%,100%{opacity:1;} 50%{opacity:0.2;} }
+
+.phone-home-indicator {
+  height: 4px; width: 50px;
+  background: #2e2a24;
+  border-radius: 2px;
+  margin: 12px auto 0;
+}
+
+/* ═══ WORKFLOW ═══ */
+.workflow-wrap { padding: 56px 40px; }
+.section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 40px;
+}
+.section-title {
+  font-family: 'Fraunces', serif;
+  font-size: 40px;
+  font-weight: 900;
+  letter-spacing: -1px;
+  line-height: 1;
+}
+.section-subtitle { font-size: 11px; color: var(--muted); max-width: 320px; line-height: 1.7; }
+
+/* WORKFLOW LOOP */
+.loop-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-bottom: 40px;
+}
+.loop-panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  overflow: hidden;
+}
+.loop-panel-header {
+  padding: 18px 22px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.loop-panel-title {
+  font-family: 'Fraunces', serif;
+  font-size: 17px;
+  font-weight: 700;
+}
+.loop-panel-badge {
+  font-size: 9px;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 5px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+.badge-orange { background: rgba(232,93,38,0.1); color: var(--accent); border: 1px solid rgba(232,93,38,0.2); }
+.badge-blue { background: rgba(37,99,235,0.1); color: var(--accent2); border: 1px solid rgba(37,99,235,0.2); }
+.badge-green { background: rgba(22,163,74,0.1); color: var(--green); border: 1px solid rgba(22,163,74,0.2); }
+.badge-purple { background: rgba(124,58,237,0.1); color: var(--purple); border: 1px solid rgba(124,58,237,0.2); }
+.loop-panel-body { padding: 22px; }
+
+/* PROMPT TERMINAL */
+.terminal {
+  background: var(--code);
+  border-radius: 10px;
+  overflow: hidden;
+  margin-bottom: 14px;
+}
+.term-header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 14px;
+  background: rgba(255,255,255,0.04);
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+.term-dot { width: 8px; height: 8px; border-radius: 50%; }
+.term-r { background: #ef4444; }
+.term-y { background: #f59e0b; }
+.term-g { background: #22c55e; }
+.term-title { font-size: 10px; color: #555; margin-left: 6px; }
+.term-body {
+  padding: 14px 16px;
+  font-size: 11px;
+  line-height: 2;
+  font-family: 'JetBrains Mono', monospace;
+}
+.t-prompt { color: #f59e0b; }
+.t-cmd { color: #82aaff; }
+.t-out { color: #546e7a; }
+.t-ok { color: #22c55e; }
+.t-ai { color: var(--accent); }
+.t-key { color: #c792ea; }
+.t-str { color: #c3e88d; }
+.t-comment { color: #3d4a5a; }
+.t-cursor {
+  display: inline-block;
+  width: 8px; height: 14px;
+  background: #f59e0b;
+  vertical-align: middle;
+  animation: cursorblink 1s step-end infinite;
+}
+@keyframes cursorblink { 0%,100%{opacity:1;} 50%{opacity:0;} }
+
+/* TIMELINE */
+.timeline { display: flex; flex-direction: column; gap: 0; }
+.tl-item {
+  display: flex;
+  gap: 16px;
+  padding: 12px 0;
+  border-bottom: 1px dashed var(--border);
+  cursor: default;
+  transition: background 0.15s;
+}
+.tl-item:last-child { border: none; }
+.tl-item:hover { padding-left: 4px; }
+.tl-dot-col { display: flex; flex-direction: column; align-items: center; padding-top: 2px; }
+.tl-dot {
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  border: 2px solid;
+  flex-shrink: 0;
+}
+.tl-line { width: 1px; flex: 1; min-height: 20px; background: var(--border); margin-top: 4px; }
+.tl-content { flex: 1; padding-bottom: 8px; }
+.tl-title { font-weight: 700; font-size: 12px; margin-bottom: 3px; }
+.tl-desc { font-size: 11px; color: var(--muted); line-height: 1.6; }
+.tl-time { font-size: 10px; color: var(--muted2); white-space: nowrap; padding-top: 2px; }
+
+/* ═══ PROTOTYPE ═══ */
+.proto-wrap { padding: 56px 40px; }
+.phone-showcase {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+  margin-bottom: 40px;
+}
+.phone-showcase-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+.ps-label {
+  font-family: 'Fraunces', serif;
+  font-size: 15px;
+  font-weight: 700;
+  text-align: center;
+}
+.ps-sub { font-size: 10px; color: var(--muted); text-align: center; }
+
+.mini-phone {
+  width: 160px;
+  background: var(--dark);
+  border: 1.5px solid #2e2a24;
+  border-radius: 28px;
+  padding: 8px;
+  box-shadow: 0 16px 40px rgba(0,0,0,0.2);
+}
+.mp-notch { width: 50px; height: 5px; background: #1a1714; border-radius: 3px; margin: 0 auto 8px; }
+.mp-screen { background: #0f0e0c; border-radius: 20px; padding: 14px 12px; min-height: 280px; }
+.mp-status { font-size: 7px; color: #555; margin-bottom: 12px; display: flex; justify-content: space-between; }
+.mp-title { font-family: 'Fraunces', serif; font-size: 16px; font-weight: 900; color: #fff; margin-bottom: 3px; }
+.mp-sub { font-size: 8px; color: #555; margin-bottom: 14px; }
+.mp-card {
+  background: #1a1714;
+  border: 1px solid #2a2520;
+  border-radius: 10px;
+  padding: 10px;
+  margin-bottom: 8px;
+}
+.mp-card-label { font-size: 7px; color: #555; text-transform: uppercase; letter-spacing: 1px; }
+.mp-card-val { font-size: 10px; color: #e0d8cc; margin-top: 3px; font-weight: 600; }
+.mp-card-val.ok { color: #22c55e; }
+.mp-card-val.loading {
+  color: var(--amber);
+  position: relative;
+}
+.mp-card-val.loading::after {
+  content: '...';
+  animation: dots 1.5s ease infinite;
+}
+@keyframes dots { 0%{content:'.'} 33%{content:'..'} 66%{content:'...'} }
+.mp-btn-mini {
+  width: 100%;
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 9px;
+  font-size: 9px;
+  font-weight: 700;
+  font-family: 'JetBrains Mono', monospace;
+  cursor: pointer;
+  margin-top: 4px;
+  transition: opacity 0.15s;
+}
+.mp-btn-mini:hover { opacity: 0.85; }
+.mp-home-bar { width: 30px; height: 3px; background: #2a2520; border-radius: 2px; margin: 8px auto 0; }
+
+/* API PANEL */
+.api-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.api-endpoint {
+  background: var(--code);
+  border-radius: 10px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: all 0.2s;
+  border: 1px solid transparent;
+}
+.api-endpoint:hover { border-color: rgba(232,93,38,0.4); transform: translateY(-1px); }
+.api-ep-header {
+  padding: 12px 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+.method-get { color: #22c55e; font-weight: 700; font-size: 11px; }
+.method-post { color: #3b82f6; font-weight: 700; font-size: 11px; }
+.ep-path { font-size: 12px; color: #e0d8cc; }
+.ep-time { font-size: 10px; color: var(--accent); }
+.api-ep-body { padding: 12px 16px; font-size: 10px; color: #546e7a; line-height: 1.8; }
+.api-ep-response { padding: 10px 14px; background: rgba(22,163,74,0.06); border-top: 1px solid rgba(22,163,74,0.12); font-size: 10px; color: #22c55e; }
+
+/* ═══ ARCHITECTURE ═══ */
+.arch-wrap { padding: 56px 40px; }
+.arch-diagram {
+  display: grid;
+  grid-template-columns: 1fr 120px 1fr 120px 1fr;
+  align-items: center;
+  gap: 0;
+  margin-bottom: 40px;
+}
+.arch-col {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.arch-node {
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  padding: 14px 16px;
+  transition: all 0.2s;
+  cursor: default;
+}
+.arch-node:hover { border-color: var(--accent); transform: scale(1.01); }
+.arch-node.highlight { border-color: rgba(232,93,38,0.4); background: rgba(232,93,38,0.03); }
+.arch-node-icon { font-size: 18px; margin-bottom: 6px; }
+.arch-node-title { font-weight: 700; font-size: 12px; margin-bottom: 3px; }
+.arch-node-tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+.arch-tag {
+  background: var(--border);
+  color: var(--muted);
+  font-size: 8px;
+  padding: 2px 6px;
+  border-radius: 3px;
+  font-weight: 600;
+}
+.arch-arrow {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+.arrow-line { height: 2px; width: 80%; background: var(--border2); position: relative; }
+.arrow-line::after { content: '▶'; position: absolute; right: -6px; top: -6px; font-size: 10px; color: var(--muted2); }
+.arrow-label { font-size: 9px; color: var(--muted2); text-align: center; }
+
+/* FOLDER TREE */
+.folder-tree {
+  background: var(--code);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.ft-header {
+  padding: 12px 18px;
+  background: rgba(255,255,255,0.04);
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.ft-dots { display: flex; gap: 5px; }
+.ft-dot { width: 8px; height: 8px; border-radius: 50%; }
+.ft-d1 { background: #ef4444; }
+.ft-d2 { background: #f59e0b; }
+.ft-d3 { background: #22c55e; }
+.ft-title { font-size: 11px; color: #555; margin-left: 6px; }
+.ft-body { padding: 16px 20px; font-family: 'JetBrains Mono', monospace; font-size: 11px; line-height: 2.1; }
+.ft-dir { color: #82aaff; }
+.ft-file { color: #c3e88d; }
+.ft-comment { color: #3d4a5a; }
+.ft-special { color: #f78c6c; }
+
+/* TOAST */
+.toast {
+  position: fixed;
+  bottom: 24px; right: 24px;
+  background: var(--dark);
+  color: #fff;
+  border-radius: 12px;
+  padding: 14px 18px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  z-index: 999;
+  transform: translateY(80px);
+  opacity: 0;
+  transition: all 0.3s cubic-bezier(0.34,1.4,0.64,1);
+  max-width: 320px;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+}
+.toast.show { transform: translateY(0); opacity: 1; }
+.toast-body { font-size: 12px; }
+.toast-title { font-weight: 700; margin-bottom: 2px; font-family: 'Fraunces', serif; font-size: 14px; }
+.toast-sub { font-size: 10px; color: #888; }
+
+/* RESPONSE ANIMATION */
+.response-flash {
+  animation: flash 0.4s ease;
+}
+@keyframes flash {
+  0%,100% { background: var(--code); }
+  50% { background: rgba(22,163,74,0.1); }
+}
+
+.speed-pill {
+  background: rgba(22,163,74,0.1);
+  border: 1px solid rgba(22,163,74,0.2);
+  color: var(--green);
+  font-size: 10px;
+  padding: 4px 12px;
+  border-radius: 20px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 12px;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    VibeStack
+    <span class="logo-sup">Claude Code</span>
+  </div>
+  <div class="header-nav">
+    <div class="hn active" onclick="showSection('home', this)">Home</div>
+    <div class="hn" onclick="showSection('workflow', this)">AI Workflow</div>
+    <div class="hn" onclick="showSection('prototype', this)">App Prototype</div>
+    <div class="hn" onclick="showSection('arch', this)">Architecture</div>
+  </div>
+  <button class="header-cta" onclick="showToast()">⚡ Ship Feature</button>
+</header>
+
+<!-- ═══ HOME ═══ -->
+<div class="section active" id="sec-home">
+  <div class="hero">
+    <div class="hero-left">
+      <div class="hero-eyebrow"><div class="eyebrow-line"></div>Claude Code · Vibe Coding Stack</div>
+      <h1 class="hero-title">Build mobile<br>apps at the<br><em>speed of thought</em></h1>
+      <p class="hero-body">
+        Most developers use AI as a tool. I use it as a co-architect — Claude designs the feature, Cursor navigates the codebase, I own the decisions. Features that used to take a week ship in a day.
+      </p>
+      <div class="hero-actions">
+        <button class="btn-primary" onclick="showSection('workflow', document.querySelectorAll('.hn')[1])">See the workflow →</button>
+        <button class="btn-outline" onclick="showSection('prototype', document.querySelectorAll('.hn')[2])">View prototype</button>
+      </div>
+      <div class="hero-stats">
+        <div>
+          <div class="hero-stat-val">4×</div>
+          <div class="hero-stat-label">Faster shipping</div>
+        </div>
+        <div>
+          <div class="hero-stat-val">~1 day</div>
+          <div class="hero-stat-label">Feature cycle</div>
+        </div>
+        <div>
+          <div class="hero-stat-val">$20/hr</div>
+          <div class="hero-stat-label">Rate</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-right">
+      <div class="phone-frame">
+        <div class="phone-notch"></div>
+        <div class="phone-screen">
+          <div class="phone-screen-inner">
+            <div class="phone-statusbar"><span>9:41</span><span>●●●●</span></div>
+            <div class="phone-app-name">YourApp</div>
+            <div class="phone-app-sub">Built with Claude Code · v1.0.0</div>
+            <div class="phone-card">
+              <div class="pc-label">API Status</div>
+              <div class="pc-val" id="heroApiStatus" style="color:#22c55e">● Connected</div>
+              <div class="pc-sub">GET /status → 200 OK</div>
+            </div>
+            <div class="phone-card">
+              <div class="pc-label">Last Action</div>
+              <div class="pc-val" id="heroLastAction">Tap button below</div>
+              <div class="pc-sub" id="heroLastTs">—</div>
+            </div>
+            <div class="phone-card">
+              <div class="pc-label">Data Received</div>
+              <div class="pc-val" id="heroData" style="color:#e0d8cc">3 items loaded</div>
+              <div class="pc-sub">GET /data → 200 OK</div>
+            </div>
+            <button class="phone-btn" onclick="fireAction()">POST /action ⟳</button>
+            <div class="phone-status-row">
+              <div class="status-blink"></div>
+              <span id="wsStatus">WebSocket live</span>
+            </div>
+          </div>
+        </div>
+        <div class="phone-home-indicator"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ WORKFLOW ═══ -->
+<div class="section" id="sec-workflow">
+  <div class="workflow-wrap">
+    <div class="section-head">
+      <div>
+        <div class="section-title">The AI Dev<br>Loop</div>
+      </div>
+      <div class="section-subtitle">Every feature follows the same 4-step cycle. Describe it in English, Claude generates the scaffold, I refine and ship. Total time per feature: hours, not days.</div>
+    </div>
+
+    <div class="loop-container">
+      <!-- STEP 1 -->
+      <div class="loop-panel">
+        <div class="loop-panel-header">
+          <div class="loop-panel-title">① Claude Code — Scaffold</div>
+          <div class="loop-panel-badge badge-orange">Claude</div>
+        </div>
+        <div class="loop-panel-body">
+          <div class="terminal">
+            <div class="term-header">
+              <div class="term-dot term-r"></div>
+              <div class="term-dot term-y"></div>
+              <div class="term-dot term-g"></div>
+              <div class="term-title">claude-code — ~/app</div>
+            </div>
+            <div class="term-body">
+<span class="t-prompt">$</span> <span class="t-cmd">claude</span> "build a device status screen<br>  with real-time WebSocket updates,<br>  Redux state, and error handling"<br><br>
+<span class="t-ai">▸ Generating screen scaffold...</span><br>
+<span class="t-ok">✓</span> <span class="t-out">DeviceStatusScreen.tsx created</span><br>
+<span class="t-ok">✓</span> <span class="t-out">deviceStatusSlice.ts created</span><br>
+<span class="t-ok">✓</span> <span class="t-out">WebSocketService.ts updated</span><br>
+<span class="t-ok">✓</span> <span class="t-out">__tests__/DeviceStatus.test.ts</span><br>
+<span class="t-ai">▸ Estimated time saved: ~3.5hrs</span><span class="t-cursor"></span>
+            </div>
+          </div>
+          <div class="timeline">
+            <div class="tl-item">
+              <div class="tl-dot-col"><div class="tl-dot" style="border-color:var(--accent)"></div><div class="tl-line"></div></div>
+              <div class="tl-content"><div class="tl-title">Describe feature in plain English</div><div class="tl-desc">No spec doc needed. Claude understands context from the codebase.</div></div>
+              <div class="tl-time">~2 min</div>
+            </div>
+            <div class="tl-item">
+              <div class="tl-dot-col"><div class="tl-dot" style="border-color:var(--green)"></div><div class="tl-line"></div></div>
+              <div class="tl-content"><div class="tl-title">Full component + state generated</div><div class="tl-desc">Screen, Redux slice, service calls, and test file all produced together.</div></div>
+              <div class="tl-time">~45 sec</div>
+            </div>
+            <div class="tl-item">
+              <div class="tl-dot-col"><div class="tl-dot" style="border-color:var(--accent2)"></div></div>
+              <div class="tl-content"><div class="tl-title">I review and refine architecture</div><div class="tl-desc">I own the system design decisions — Claude handles the mechanical work.</div></div>
+              <div class="tl-time">~20 min</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 2 -->
+      <div class="loop-panel">
+        <div class="loop-panel-header">
+          <div class="loop-panel-title">② Cursor — Navigate & Refactor</div>
+          <div class="loop-panel-badge badge-blue">Cursor</div>
+        </div>
+        <div class="loop-panel-body">
+          <div class="terminal">
+            <div class="term-header">
+              <div class="term-dot term-r"></div>
+              <div class="term-dot term-y"></div>
+              <div class="term-dot term-g"></div>
+              <div class="term-title">cursor — codebase-aware review</div>
+            </div>
+            <div class="term-body">
+<span class="t-comment">// Cursor sees the full codebase</span><br>
+<span class="t-key">@codebase</span> Review DeviceStatusScreen<br>
+  for integration issues with existing<br>
+  Redux store and API client<br><br>
+<span class="t-ai">▸ Found 2 integration points:</span><br>
+<span class="t-ok">✓</span> <span class="t-out">Redux store shape matches</span><br>
+<span class="t-out">⚠ API error type mismatch</span><br>
+<span class="t-ai">  → apply ApiError interface</span><br>
+<span class="t-ok">✓</span> <span class="t-out">Fix applied automatically</span>
+            </div>
+          </div>
+          <div class="timeline">
+            <div class="tl-item">
+              <div class="tl-dot-col"><div class="tl-dot" style="border-color:var(--accent2)"></div><div class="tl-line"></div></div>
+              <div class="tl-content"><div class="tl-title">Codebase-aware context review</div><div class="tl-desc">Cursor reads the full project to catch integration mismatches before runtime.</div></div>
+              <div class="tl-time">~5 min</div>
+            </div>
+            <div class="tl-item">
+              <div class="tl-dot-col"><div class="tl-dot" style="border-color:var(--amber)"></div><div class="tl-line"></div></div>
+              <div class="tl-content"><div class="tl-title">Auto-applied refactors</div><div class="tl-desc">Type fixes, naming consistency, import cleanup — handled without leaving the editor.</div></div>
+              <div class="tl-time">~2 min</div>
+            </div>
+            <div class="tl-item">
+              <div class="tl-dot-col"><div class="tl-dot" style="border-color:var(--green)"></div></div>
+              <div class="tl-content"><div class="tl-title">Ship-ready quality bar</div><div class="tl-desc">Not "it works on my machine" — production-grade code, ready for review.</div></div>
+              <div class="tl-time">~10 min</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 3 -->
+      <div class="loop-panel">
+        <div class="loop-panel-header">
+          <div class="loop-panel-title">③ GitHub Copilot — Fill & Test</div>
+          <div class="loop-panel-badge badge-purple">Copilot</div>
+        </div>
+        <div class="loop-panel-body">
+          <div class="terminal">
+            <div class="term-header">
+              <div class="term-dot term-r"></div>
+              <div class="term-dot term-y"></div>
+              <div class="term-dot term-g"></div>
+              <div class="term-title">jest --watch</div>
+            </div>
+            <div class="term-body">
+<span class="t-comment">// Copilot generates test cases</span><br>
+<span class="t-key">describe</span>(<span class="t-str">'DeviceStatusScreen'</span>, () => {<br>
+  <span class="t-comment">// ↓ copilot completes these</span><br>
+  <span class="t-key">it</span>(<span class="t-str">'shows offline state'</span>...)<br>
+  <span class="t-key">it</span>(<span class="t-str">'handles API timeout'</span>...)<br>
+  <span class="t-key">it</span>(<span class="t-str">'reconnects WebSocket'</span>...)<br>
+})<br><br>
+<span class="t-ok">✓ PASS  12/12 tests</span><br>
+<span class="t-out">Coverage: 94.2%</span>
+            </div>
+          </div>
+          <div class="speed-pill">⚡ Feature complete: 4hrs total (was 2 days)</div>
+        </div>
+      </div>
+
+      <!-- STEP 4 -->
+      <div class="loop-panel">
+        <div class="loop-panel-header">
+          <div class="loop-panel-title">④ Ship — CI/CD to App Store</div>
+          <div class="loop-panel-badge badge-green">Deploy</div>
+        </div>
+        <div class="loop-panel-body">
+          <div class="terminal">
+            <div class="term-header">
+              <div class="term-dot term-r"></div>
+              <div class="term-dot term-y"></div>
+              <div class="term-dot term-g"></div>
+              <div class="term-title">GitHub Actions — main push</div>
+            </div>
+            <div class="term-body">
+<span class="t-ok">✓</span> <span class="t-out">test → 142 passed</span><br>
+<span class="t-ok">✓</span> <span class="t-out">build-ios → release IPA</span><br>
+<span class="t-ok">✓</span> <span class="t-out">build-android → release APK</span><br>
+<span class="t-ok">✓</span> <span class="t-out">TestFlight upload complete</span><br>
+<span class="t-ok">✓</span> <span class="t-out">Play Store internal track</span><br>
+<span class="t-ai">▸ Feature flag: 5% rollout live</span><br>
+<span class="t-ai">▸ Next: expand to 25% at 09:00</span>
+            </div>
+          </div>
+          <div class="timeline">
+            <div class="tl-item">
+              <div class="tl-dot-col"><div class="tl-dot" style="border-color:var(--green)"></div><div class="tl-line"></div></div>
+              <div class="tl-content"><div class="tl-title">Push to main triggers CI</div><div class="tl-desc">Tests, build, and upload run automatically. No manual steps.</div></div>
+              <div class="tl-time">~12 min</div>
+            </div>
+            <div class="tl-item">
+              <div class="tl-dot-col"><div class="tl-dot" style="border-color:var(--accent)"></div></div>
+              <div class="tl-content"><div class="tl-title">Staged rollout via feature flags</div><div class="tl-desc">5% → 25% → 100%. Roll back instantly if metrics dip.</div></div>
+              <div class="tl-time">~1 hr</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ PROTOTYPE ═══ -->
+<div class="section" id="sec-prototype">
+  <div class="proto-wrap">
+    <div class="section-head">
+      <div><div class="section-title">App Screens</div></div>
+      <div class="section-subtitle">Three core screens: Home, Interaction, and API layer. Built with React Native. Tap any API endpoint below to simulate a live call.</div>
+    </div>
+
+    <div class="phone-showcase">
+      <!-- Screen 1: Home -->
+      <div class="phone-showcase-item">
+        <div class="mini-phone">
+          <div class="mp-notch"></div>
+          <div class="mp-screen">
+            <div class="mp-status"><span>9:41</span><span>●●●</span></div>
+            <div class="mp-title">Home</div>
+            <div class="mp-sub">Dashboard · v1.0.0</div>
+            <div class="mp-card"><div class="mp-card-label">Status</div><div class="mp-card-val ok">● API Connected</div></div>
+            <div class="mp-card"><div class="mp-card-label">Session</div><div class="mp-card-val">user_abc · active</div></div>
+            <div class="mp-card"><div class="mp-card-label">Last Sync</div><div class="mp-card-val">just now</div></div>
+            <div class="mp-home-bar"></div>
+          </div>
+        </div>
+        <div class="ps-label">Home Screen</div>
+        <div class="ps-sub">API status, session info,<br>and navigation hub</div>
+      </div>
+
+      <!-- Screen 2: Interaction -->
+      <div class="phone-showcase-item">
+        <div class="mini-phone">
+          <div class="mp-notch"></div>
+          <div class="mp-screen">
+            <div class="mp-status"><span>9:41</span><span>●●●</span></div>
+            <div class="mp-title">Actions</div>
+            <div class="mp-sub">POST /action endpoint</div>
+            <div class="mp-card"><div class="mp-card-label">Action Type</div><div class="mp-card-val">user_interaction</div></div>
+            <div class="mp-card"><div class="mp-card-label">Response</div><div class="mp-card-val ok" id="protoActionVal">Ready</div></div>
+            <button class="mp-btn-mini" onclick="protoAction()">Fire Action →</button>
+            <div class="mp-home-bar"></div>
+          </div>
+        </div>
+        <div class="ps-label">Interaction Screen</div>
+        <div class="ps-sub">User actions trigger POST<br>requests to the backend</div>
+      </div>
+
+      <!-- Screen 3: Data -->
+      <div class="phone-showcase-item">
+        <div class="mini-phone">
+          <div class="mp-notch"></div>
+          <div class="mp-screen">
+            <div class="mp-status"><span>9:41</span><span>●●●</span></div>
+            <div class="mp-title">Data</div>
+            <div class="mp-sub">GET /data endpoint</div>
+            <div class="mp-card"><div class="mp-card-label">Item 1</div><div class="mp-card-val">Record · id: 001</div></div>
+            <div class="mp-card"><div class="mp-card-label">Item 2</div><div class="mp-card-val">Record · id: 002</div></div>
+            <div class="mp-card"><div class="mp-card-label">Item 3</div><div class="mp-card-val">Record · id: 003</div></div>
+            <div class="mp-home-bar"></div>
+          </div>
+        </div>
+        <div class="ps-label">Data Screen</div>
+        <div class="ps-sub">List view from GET /data.<br>Paginated, cached locally</div>
+      </div>
+    </div>
+
+    <!-- API ENDPOINTS -->
+    <div style="margin-bottom:24px;font-family:'Fraunces',serif;font-size:20px;font-weight:700">API Endpoints — click to simulate</div>
+    <div class="api-grid">
+      <div class="api-endpoint" onclick="callApi('GET', '/status', 'ok')">
+        <div class="api-ep-header">
+          <span class="method-get">GET</span>
+          <span class="ep-path">/status</span>
+          <span class="ep-time" id="ep1-time">~38ms</span>
+        </div>
+        <div class="api-ep-body">Returns API health check and server timestamp. Called on app launch and every 30s.</div>
+        <div class="api-ep-response" id="ep1-res">{ "status": "ok", "ts": "2026-03-05T09:41:00Z" }</div>
+      </div>
+      <div class="api-endpoint" onclick="callApi('POST', '/action', 'action')">
+        <div class="api-ep-header">
+          <span class="method-post">POST</span>
+          <span class="ep-path">/action</span>
+          <span class="ep-time" id="ep2-time">~65ms</span>
+        </div>
+        <div class="api-ep-body">Accepts user action payload {type, payload}. Queued if offline. Returns actionId for tracking.</div>
+        <div class="api-ep-response" id="ep2-res">{ "actionId": "act_7k2m", "queued": false }</div>
+      </div>
+      <div class="api-endpoint" onclick="callApi('GET', '/data', 'data')">
+        <div class="api-ep-header">
+          <span class="method-get">GET</span>
+          <span class="ep-path">/data</span>
+          <span class="ep-time" id="ep3-time">~52ms</span>
+        </div>
+        <div class="api-ep-body">Returns paginated data list. Cached in Redux store. Supports ?limit=20&cursor= pagination.</div>
+        <div class="api-ep-response" id="ep3-res">{ "items": [...], "total": 3, "cursor": null }</div>
+      </div>
+      <div class="api-endpoint" onclick="callApi('WS', '/ws', 'ws')">
+        <div class="api-ep-header">
+          <span style="color:#f59e0b;font-weight:700;font-size:11px">WS</span>
+          <span class="ep-path">/ws — live stream</span>
+          <span class="ep-time" id="ep4-time">real-time</span>
+        </div>
+        <div class="api-ep-body">WebSocket channel for real-time state updates. Auto-reconnects on drop with exponential backoff.</div>
+        <div class="api-ep-response" id="ep4-res">{ "event": "state_update", "payload": {...} }</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ ARCHITECTURE ═══ -->
+<div class="section" id="sec-arch">
+  <div class="arch-wrap">
+    <div class="section-head">
+      <div><div class="section-title">System<br>Architecture</div></div>
+      <div class="section-subtitle">Three-layer separation. Mobile client talks to Node.js backend via REST + WebSocket. AI tools accelerate every layer.</div>
+    </div>
+
+    <div class="arch-diagram" style="margin-bottom:32px">
+      <div class="arch-col">
+        <div class="arch-node highlight">
+          <div class="arch-node-icon">📱</div>
+          <div class="arch-node-title">React Native App</div>
+          <div style="font-size:11px;color:var(--muted);line-height:1.5">Screens + Redux state + API services</div>
+          <div class="arch-node-tags"><span class="arch-tag">iOS</span><span class="arch-tag">Android</span><span class="arch-tag">Expo</span></div>
+        </div>
+        <div class="arch-node">
+          <div class="arch-node-icon">🧠</div>
+          <div class="arch-node-title">Redux Toolkit</div>
+          <div style="font-size:11px;color:var(--muted);line-height:1.5">Global state, caching, optimistic updates</div>
+          <div class="arch-node-tags"><span class="arch-tag">slices</span><span class="arch-tag">RTK Query</span></div>
+        </div>
+      </div>
+      <div class="arch-arrow">
+        <div class="arrow-line"></div>
+        <div class="arrow-label">REST + WebSocket</div>
+      </div>
+      <div class="arch-col">
+        <div class="arch-node">
+          <div class="arch-node-icon">⚙️</div>
+          <div class="arch-node-title">Node.js Backend</div>
+          <div style="font-size:11px;color:var(--muted);line-height:1.5">Express API + WebSocket server</div>
+          <div class="arch-node-tags"><span class="arch-tag">Express</span><span class="arch-tag">WS</span><span class="arch-tag">JWT</span></div>
+        </div>
+        <div class="arch-node">
+          <div class="arch-node-icon">🗄️</div>
+          <div class="arch-node-title">Data Layer</div>
+          <div style="font-size:11px;color:var(--muted);line-height:1.5">Postgres + Redis cache + queue</div>
+          <div class="arch-node-tags"><span class="arch-tag">Postgres</span><span class="arch-tag">Redis</span></div>
+        </div>
+      </div>
+      <div class="arch-arrow">
+        <div class="arrow-line"></div>
+        <div class="arrow-label">AI Dev Loop</div>
+      </div>
+      <div class="arch-col">
+        <div class="arch-node">
+          <div class="arch-node-icon">🤖</div>
+          <div class="arch-node-title">Claude Code</div>
+          <div style="font-size:11px;color:var(--muted);line-height:1.5">Feature scaffold, architecture, tests</div>
+          <div class="arch-node-tags"><span class="arch-tag">claude-3.7</span><span class="arch-tag">claude code</span></div>
+        </div>
+        <div class="arch-node">
+          <div class="arch-node-icon">🔁</div>
+          <div class="arch-node-title">Iteration Loop</div>
+          <div style="font-size:11px;color:var(--muted);line-height:1.5">Describe → Generate → Review → Ship</div>
+          <div class="arch-node-tags"><span class="arch-tag">Cursor</span><span class="arch-tag">Copilot</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FOLDER TREE -->
+    <div style="font-family:'Fraunces',serif;font-size:20px;font-weight:700;margin-bottom:16px">Project Structure</div>
+    <div class="folder-tree">
+      <div class="ft-header">
+        <div class="ft-dots">
+          <div class="ft-dot ft-d1"></div>
+          <div class="ft-dot ft-d2"></div>
+          <div class="ft-dot ft-d3"></div>
+        </div>
+        <div class="ft-title">vibestack-app — React Native + Node.js</div>
+      </div>
+      <div class="ft-body">
+<span class="ft-dir">vibestack-app/</span><br>
+├── <span class="ft-dir">src/</span><br>
+│   ├── <span class="ft-dir">screens/</span>           <span class="ft-comment"># Presentation layer</span><br>
+│   │   ├── <span class="ft-file">HomeScreen.tsx</span><br>
+│   │   ├── <span class="ft-file">InteractionScreen.tsx</span><br>
+│   │   └── <span class="ft-file">DataScreen.tsx</span><br>
+│   ├── <span class="ft-dir">store/</span>             <span class="ft-comment"># Redux Toolkit</span><br>
+│   │   ├── <span class="ft-file">appSlice.ts</span><br>
+│   │   ├── <span class="ft-file">dataSlice.ts</span><br>
+│   │   └── <span class="ft-file">index.ts</span><br>
+│   ├── <span class="ft-dir">services/</span>          <span class="ft-comment"># API + WS clients</span><br>
+│   │   ├── <span class="ft-file">ApiClient.ts</span><br>
+│   │   └── <span class="ft-file">WebSocketService.ts</span><br>
+│   └── <span class="ft-dir">navigation/</span><br>
+├── <span class="ft-dir">server/</span>               <span class="ft-comment"># Node.js backend</span><br>
+│   ├── <span class="ft-file">index.js</span><br>
+│   ├── <span class="ft-dir">routes/</span>            <span class="ft-comment"># /status /action /data</span><br>
+│   └── <span class="ft-dir">ws/</span>                <span class="ft-comment"># WebSocket server</span><br>
+├── <span class="ft-dir">__tests__/</span>            <span class="ft-comment"># Jest + 94% coverage</span><br>
+├── <span class="ft-dir">.github/workflows/</span>   <span class="ft-comment"># CI/CD pipeline</span><br>
+└── <span class="ft-special">ARCHITECTURE.md</span>       <span class="ft-comment"># AI workflow docs</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast">
+  <div style="font-size:20px" id="toastIco">✅</div>
+  <div class="toast-body">
+    <div class="toast-title" id="toastT">Done</div>
+    <div class="toast-sub" id="toastS">—</div>
+  </div>
+</div>
+
+<script>
+// ── NAVIGATION ──
+function showSection(id, el) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.hn').forEach(n => n.classList.remove('active'));
+  document.getElementById('sec-' + id).classList.add('active');
+  if (el) el.classList.add('active');
+}
+
+// ── HERO PHONE ACTION ──
+let actionCount = 0;
+function fireAction() {
+  const el = document.getElementById('heroLastAction');
+  const ts = document.getElementById('heroLastTs');
+  el.textContent = 'Loading...';
+  el.style.color = '#f59e0b';
+  setTimeout(() => {
+    actionCount++;
+    el.textContent = `action_${String(actionCount).padStart(3,'0')} → 200 OK`;
+    el.style.color = '#22c55e';
+    ts.textContent = new Date().toLocaleTimeString();
+    toast('⚡', 'POST /action fired', `actionId: act_${Math.random().toString(36).substr(2,6)}`);
+  }, 600);
+}
+
+// ── PROTOTYPE ACTION ──
+function protoAction() {
+  const el = document.getElementById('protoActionVal');
+  el.className = 'mp-card-val loading';
+  el.textContent = 'Calling';
+  setTimeout(() => {
+    el.className = 'mp-card-val ok';
+    el.textContent = '✓ 200 OK';
+    toast('✅', 'Action completed', 'POST /action → 200 OK');
+  }, 700);
+}
+
+// ── API SIMULATION ──
+const apiResponses = {
+  ok: (ep) => {
+    const now = new Date().toISOString();
+    document.getElementById(ep+'-res').textContent = `{ "status": "ok", "ts": "${now}" }`;
+    document.getElementById(ep+'-res').classList.add('response-flash');
+    setTimeout(() => document.getElementById(ep+'-res').classList.remove('response-flash'), 400);
+    document.getElementById(ep+'-time').textContent = `~${30+Math.floor(Math.random()*20)}ms`;
+  },
+  action: (ep) => {
+    const id = 'act_' + Math.random().toString(36).substr(2,6);
+    document.getElementById(ep+'-res').textContent = `{ "actionId": "${id}", "queued": false }`;
+    document.getElementById(ep+'-time').textContent = `~${55+Math.floor(Math.random()*30)}ms`;
+  },
+  data: (ep) => {
+    document.getElementById(ep+'-res').textContent = `{ "items": [001,002,003], "total": 3, "cursor": null }`;
+    document.getElementById(ep+'-time').textContent = `~${45+Math.floor(Math.random()*20)}ms`;
+  },
+  ws: (ep) => {
+    const ts = new Date().toLocaleTimeString();
+    document.getElementById(ep+'-res').textContent = `{ "event": "state_update", "ts": "${ts}", "payload": { "status": "live" } }`;
+    document.getElementById(ep+'-time').textContent = 'real-time';
+  }
+};
+
+let epMap = { 'GET /status ep': 'ep1', 'POST /action ep': 'ep2', 'GET /data ep': 'ep3', 'WS /ws ep': 'ep4' };
+function callApi(method, path, type) {
+  const epKeys = ['ep1','ep2','ep3','ep4'];
+  const idx = ['GET /status','POST /action','GET /data','WS /ws'].indexOf(`${method} ${path}`);
+  if (idx >= 0) {
+    apiResponses[type](epKeys[idx]);
+    toast('📡', `${method} ${path}`, `→ 200 OK · response updated`);
+  }
+}
+
+// ── TOAST ──
+function toast(ico, title, sub) {
+  document.getElementById('toastIco').textContent = ico;
+  document.getElementById('toastT').textContent = title;
+  document.getElementById('toastS').textContent = sub;
+  const t = document.getElementById('toast');
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3000);
+}
+
+function showToast() {
+  toast('🚀', 'Feature shipped!', 'TestFlight build uploaded · 5% rollout active');
+}
+
+// Animate stats on load
+setTimeout(() => {
+  const ws = document.getElementById('wsStatus');
+  const statuses = ['WebSocket live', '4 events received', 'WebSocket live', '1 reconnect'];
+  let i = 0;
+  setInterval(() => { ws.textContent = statuses[i++ % statuses.length]; }, 3500);
+}, 1000);
+</script>
+</body>
+</html>
